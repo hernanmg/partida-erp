@@ -1,0 +1,10 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+*.log
+media/
+media_demo/
+*.sqlite3
+backup*.json

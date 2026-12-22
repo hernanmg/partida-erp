@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block heading %}Nuevo movimiento{% endblock %}
+{% block content %}<div class="panel form-panel"><form method="post">{% csrf_token %}<div class="form-grid">{% for f in form %}<div><label>{{ f.label }}</label>{{ f }}{% for e in f.errors %}<small class="error">{{ e }}</small>{% endfor %}</div>{% endfor %}</div><button class="primary">Guardar movimiento</button></form></div>{% endblock %}

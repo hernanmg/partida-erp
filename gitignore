@@ -1,0 +1,27 @@
+# Entorno y secretos
+.env
+.venv/
+*.dpapi
+
+# Datos y adjuntos
+private/
+media/
+*.dump
+*.sql
+backups/
+backup_*.json
+
+# Librerías copiadas a mano (reemplazar por requirements.txt)
+iphone_runtime/
+receipt_runtime/
+security_runtime/
+
+# Logs y temporales
+*.log
+__pycache__/
+*.pyc
+tmp/
+tmp_uploads/
+
+# Diagnósticos con datos de acceso
+diagnosticos/

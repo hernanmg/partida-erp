@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block heading %}Escanear o cargar factura{% endblock %}
+{% block content %}
+<div class="panel form-panel">
+<div class="qr-banner">
+<strong>Carga prioritaria por QR</strong>
+<span>Apuntá la cámara al QR, seleccioná una imagen o pegá el enlace.</span>
+</div>
+
+<div class="scanner-box">
+  <video id="camera" playsinline autoplay muted></video>
+  <canvas id="qrCanvas" style="display:none"></canvas>
+  <div class="quick-actions">
+    <button type="button" class="secondary" id="startCamera">Abrir cámara</button>
+    <button type="button" class="secondary" id="stopCamera">Cerrar cámara</button>
+    <input type="file" id="imageInput" accept="image/*">
+  </div>
+  <p id="scannerMessage" class="muted">Presioná “Abrir cámara” y enfocá el código QR.</p>
+</div>
+
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<div class="form-grid">
+{% for field in form %}
+<div class="{% if field.name == 'qr_raw' or field.name == 'file' %}wide{% endif %}">
+<label>{{ field.label }}</label>{{ field }}
+{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+</div>
+{% endfor %}
+</div>
+<button class="primary">Procesar factura</button>
+</form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+const qrField = document.getElementById("id_qr_raw");
+const video = document.getElementById("camera");
+const canvas = document.getElementById("qrCanvas");
+const context = canvas.getContext("2d", { willReadFrequently: true });
+const message = document.getElementById("scannerMessage");
+let stream = null;
+let scanning = false;
+
+function stopCamera() {
+  scanning = false;
+  if (stream) stream.getTracks().forEach(track => track.stop());
+  stream = null;
+  video.srcObject = null;
+  message.textContent = "Cámara cerrada.";
+}
+
+function scanFrame() {
+  if (!scanning) return;
+  if (video.videoWidth && video.videoHeight) {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const img = context.getImageData(0, 0, canvas.width, canvas.height);
+    const code = jsQR(img.data, img.width, img.height, { inversionAttempts: "attemptBoth" });
+    if (code && code.data) {
+      qrField.value = code.data;
+      message.textContent = "QR leído correctamente. Ya podés procesar la factura.";
+      stopCamera();
+      return;
+    }
+  }
+  message.textContent = "Buscando QR… mantené la factura quieta y bien iluminada.";
+  requestAnimationFrame(scanFrame);
+}
+
+document.getElementById("startCamera").addEventListener("click", async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { width: {ideal:1280}, height:{ideal:720} },
+      audio: false
+    });
+    video.srcObject = stream;
+    await video.play();
+    scanning = true;
+    message.textContent = "Cámara activa. Enfocá el código QR.";
+    scanFrame();
+  } catch (e) {
+    message.textContent = "No se pudo abrir la cámara: " + e.message;
+  }
+});
+
+document.getElementById("stopCamera").addEventListener("click", stopCamera);
+
+document.getElementById("imageInput").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const image = new Image();
+  image.onload = () => {
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    context.drawImage(image, 0, 0);
+    const img = context.getImageData(0, 0, canvas.width, canvas.height);
+    const code = jsQR(img.data, img.width, img.height, { inversionAttempts: "attemptBoth" });
+    if (code && code.data) {
+      qrField.value = code.data;
+      message.textContent = "QR leído correctamente desde la imagen.";
+    } else {
+      message.textContent = "No se encontró un QR legible en la imagen.";
+    }
+    URL.revokeObjectURL(image.src);
+  };
+  image.src = URL.createObjectURL(file);
+});
+</script>
+{% endblock %}

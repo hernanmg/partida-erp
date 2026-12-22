@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block heading %}Libro Diario{% endblock %}
+
+{% block actions %}
+<a class="primary" href="{% url 'journal_create' %}">Nuevo asiento</a>
+{% endblock %}
+
+{% block content %}
+<div class="panel table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Fecha</th>
+                <th>Concepto</th>
+                <th>Debe</th>
+                <th>Haber</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for e in entries %}
+            <tr>
+                <td>
+                    <a href="{% url 'journal_detail' e.pk %}">
+                        {{ e.number }}
+                    </a>
+                </td>
+                <td>{{ e.date|date:"d/m/Y" }}</td>
+                <td>{{ e.description }}</td>
+                <td>$ {{ e.debit_total|floatformat:2 }}</td>
+                <td>$ {{ e.credit_total|floatformat:2 }}</td>
+                <td>
+                    {% if e.posted %}
+                        Contabilizado
+                    {% else %}
+                        Borrador
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No hay asientos.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

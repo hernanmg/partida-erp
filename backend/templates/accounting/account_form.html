@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block heading %}Nueva cuenta contable{% endblock %}
+{% block content %}<div class="panel form-panel"><form method="post">{% csrf_token %}<div class="form-grid">
+{% for field in form %}<div><label>{{ field.label }}</label>{{ field }}{% for e in field.errors %}<small class="error">{{ e }}</small>{% endfor %}</div>{% endfor %}
+</div><button class="primary">Guardar cuenta</button></form></div>{% endblock %}

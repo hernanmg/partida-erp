@@ -1,0 +1,6 @@
+{% load static %}<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Myanmar SAS ERP</title><link rel="stylesheet" href="{% static 'css/app.css' %}"></head><body><div class="layout"><aside class="sidebar"><div class="brand"><div class="logo">M</div><div><strong>Myanmar SAS</strong><span>ERP</span></div></div><nav><a href="{% url 'dashboard' %}">Inicio</a><a href="{% url 'organization_structure' %}">Unidades y centros</a><a href="{% url 'supplier_list' %}">Proveedores</a><a href="{% url 'purchase_list' %}">Compras</a><a href="{% url 'customer_list' %}">Clientes</a><a href="{% url 'sales_invoice_list' %}">Ventas</a><a href="{% url 'financial_account_list' %}">Cajas y bancos</a><a href="{% url 'journal_list' %}">Contabilidad</a>
+      <div class="nav-label">Administración inteligente</div>
+      <a href="{% url 'invoice_inbox_list' %}">Facturas recibidas</a>
+      <a href="{% url 'supplier_payment_list' %}">Pagos a proveedores</a>
+
+</nav></aside><main class="content"><header class="topbar"><div><p class="eyebrow">Myanmar SAS · CUIT 30-71877256-3</p><h1>{% block heading %}ERP{% endblock %}</h1></div>{% block actions %}{% endblock %}</header>{% block content %}{% endblock %}</main></div></body></html>

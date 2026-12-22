@@ -1,0 +1,84 @@
+{
+  "month": "2027-01-01",
+  "period_id": 3,
+  "folder": "02_Enero_2027_para_evaluar",
+  "documents": [
+    {
+      "id": 10,
+      "label": "Factura A 00001-00013002",
+      "flow": "purchase",
+      "type": "invoice",
+      "net": "100000",
+      "vat": "21000",
+      "taxes": "500",
+      "total": "121500",
+      "balance": "59400.00"
+    },
+    {
+      "id": 11,
+      "label": "Nota de crédito A 00001-00013002",
+      "flow": "purchase",
+      "type": "credit",
+      "net": "10000",
+      "vat": "2100",
+      "taxes": "0",
+      "total": "12100",
+      "balance": "0"
+    },
+    {
+      "id": 12,
+      "label": "Factura A 00001-00013002",
+      "flow": "sale",
+      "type": "invoice",
+      "net": "200000",
+      "vat": "42000",
+      "taxes": "0",
+      "total": "242000",
+      "balance": "117800.00"
+    },
+    {
+      "id": 13,
+      "label": "Nota de crédito A 00001-00013002",
+      "flow": "sale",
+      "type": "credit",
+      "net": "20000",
+      "vat": "4200",
+      "taxes": "0",
+      "total": "24200",
+      "balance": "0"
+    }
+  ],
+  "position": {
+    "debit": "37800.00",
+    "credit": "18900.00",
+    "technical_due": "18900.00",
+    "technical_carry": "0.00",
+    "direct_credits": "500.00",
+    "payable": "18400.00",
+    "free_carry": "0.00"
+  },
+  "accounts": [
+    {
+      "id": 1,
+      "name": "Banco de demostración ARS",
+      "currency": "ARS",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "opening": "1078800.00",
+      "closing": "1128250.00",
+      "file": "Extracto_ARS_FICTICIO.csv",
+      "no_activity": false
+    },
+    {
+      "id": 3,
+      "name": "Banco de demostración USD",
+      "currency": "USD",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "opening": "1000.00",
+      "closing": "1000.00",
+      "file": "Extracto_USD_FICTICIO.csv",
+      "no_activity": true
+    }
+  ]
+}

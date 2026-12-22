@@ -1,0 +1,25 @@
+{% extends 'administration/base.html' %}
+{% block content %}
+<section class="panel auth-panel">
+  {% if verifying %}
+  <h2>Confirmá tu ingreso</h2>
+  <p>Abrí Microsoft Authenticator o Google Authenticator y escribí el código de <strong>IA ERP Myanmar</strong>. No hace falta volver a configurarlo.</p>
+  {% elif authenticator_qr %}
+  <h2>Protegé tu cuenta una sola vez</h2>
+  <p><strong>1.</strong> En tu celular, abrí Microsoft Authenticator (<strong>+ → Otra cuenta</strong>) o Google Authenticator (<strong>+ → Escanear un código QR</strong>).</p>
+  <p><strong>2.</strong> Escaneá este QR. Si agregaste la clave anterior, eliminá esa entrada del autenticador y usá esta nueva.</p>
+  <div aria-label="QR privado para configurar el autenticador" style="background:white;padding:12px;width:280px;max-width:100%;box-sizing:border-box">{{ authenticator_qr|safe }}</div>
+  <p><strong>3.</strong> Elegí tu contraseña personal (mínimo 10 caracteres), repetila y escribí el código de seis dígitos que muestra el celular. Si ya tenés contraseña, ingresá la actual.</p>
+  <p class="muted">Este QR es privado: no lo fotografíes ni lo compartas. No se vuelve a pedir en cada ingreso.</p>
+  {% else %}
+  <h2>Bienvenida a IA ERP — Myanmar SAS</h2>
+  <p>Esta confirmación se realiza <strong>una sola vez</strong>. Ingresá el código de activación que recibiste en privado. Después elegirás tu contraseña y escanearás un QR con tu celular.</p>
+  {% endif %}
+  <form method="post" data-authentication-form>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="button primary" type="submit">{% if verifying %}Entrar al ERP{% elif authenticator_qr %}Activar mi cuenta{% else %}Continuar{% endif %}</button>
+  </form>
+  <p><a href="{% url 'remote_shortcut' %}">Descargar acceso directo «IA ERP — Myanmar SAS»</a> · <a href="{% url 'remote_guide' %}">Guía de una página</a></p>
+</section>
+{% endblock %}

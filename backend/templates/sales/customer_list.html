@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block heading %}Clientes{% endblock %}{% block content %}<div class="panel">{% for c in customers %}<p>{{ c.business_name }} — {{ c.cuit }}</p>{% empty %}<p>No hay clientes.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'administration/base.html' %}{% block content %}
+<section class="panel auth-panel">
+<p class="eyebrow">BIENVENIDO A IA ERP</p><h2>Iniciá sesión para continuar</h2>
+{% url 'remote_enroll' as enrollment_url %}
+{% if enrollment_url %}
+<p>Validación Myanmar SAS. Tu usuario es <strong>contadora</strong>.</p>
+<p>Escribí tu <strong>contraseña personal del ERP</strong>. El código de seis dígitos del celular se pide en la pantalla siguiente.</p>
+{% if account_notice %}<div class="notice notice-info" role="alert">{{ account_notice }}</div>{% endif %}
+{% else %}
+<p>Validación Myanmar SAS. Ingresá con tu usuario individual y tu clave.</p>
+<p>Si todavía no elegiste tu clave de propietario, volvé a la ventana de Windows «IA ERP — Validación Myanmar SAS» y pulsá <strong>Activar mi cuenta de propietario</strong>.</p>
+{% endif %}
+<form method="post" data-authentication-form>{% csrf_token %}{{ form.non_field_errors }}
+<div class="form-grid">
+{% if enrollment_url %}
+<input type="hidden" name="username" value="contadora">
+<div class="field"><label>Usuario</label><p><strong>contadora</strong></p></div>
+<div class="field"><label for="{{ form.password.id_for_label }}">Contraseña personal del ERP</label>{{ form.password }}{{ form.password.errors }}</div>
+{% else %}
+{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+{% endif %}
+</div>
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button class="button primary" type="submit">Ingresar al sistema</button>
+</form>
+{% if enrollment_url %}<p>¿Todavía no activaste tu cuenta? <a href="{{ enrollment_url }}">Abrir asistente de activación</a>.</p>{% endif %}
+</section>
+{% endblock %}

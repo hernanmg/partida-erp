@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block heading %}Escanear o cargar factura{% endblock %}
+{% block content %}
+<div class="panel form-panel">
+<div class="qr-banner"><strong>Carga prioritaria por QR · Lector v2</strong><span>Presioná “Abrir cámara” y enfocá el QR.</span></div>
+<div class="scanner-box">
+<video id="camera" playsinline autoplay muted style="width:100%;min-height:260px;background:#102634;border-radius:12px"></video>
+<canvas id="qrCanvas" style="display:none"></canvas>
+<div class="quick-actions">
+<button type="button" class="secondary" id="startCamera">Abrir cámara</button>
+<button type="button" class="secondary" id="stopCamera">Cerrar cámara</button>
+<input type="file" id="imageInput" accept="image/*">
+</div>
+<p id="scannerMessage" class="muted">Cámara detenida.</p>
+</div>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<div class="form-grid">
+{% for field in form %}
+<div class="{% if field.name == 'qr_raw' or field.name == 'file' %}wide{% endif %}">
+<label>{{ field.label }}</label>{{ field }}
+{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+</div>
+{% endfor %}
+</div>
+<button class="primary">Procesar factura</button>
+</form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+const q=document.getElementById("id_qr_raw"),v=document.getElementById("camera"),
+c=document.getElementById("qrCanvas"),x=c.getContext("2d",{willReadFrequently:true}),
+m=document.getElementById("scannerMessage"); let s=null,run=false;
+function stop(){run=false;if(s){s.getTracks().forEach(t=>t.stop());s=null}v.srcObject=null;m.textContent="Cámara detenida."}
+function loop(){if(!run)return;if(v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0,c.width,c.height);
+if(typeof jsQR==="function"){const d=x.getImageData(0,0,c.width,c.height),r=jsQR(d.data,d.width,d.height,{inversionAttempts:"attemptBoth"});
+if(r&&r.data){q.value=r.data;m.textContent="QR leído correctamente.";stop();return}m.textContent="Cámara activa. Buscando QR…"}else m.textContent="Cámara activa; no se cargó el lector QR."}requestAnimationFrame(loop)}
+document.getElementById("startCamera").onclick=async()=>{try{stop();s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});v.srcObject=s;await v.play();run=true;m.textContent="Cámara activa.";loop()}catch(e){m.textContent="No se pudo abrir la cámara: "+e.name+" - "+e.message}};
+document.getElementById("stopCamera").onclick=stop;
+document.getElementById("imageInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{c.width=i.naturalWidth;c.height=i.naturalHeight;x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),r=typeof jsQR==="function"?jsQR(d.data,d.width,d.height):null;if(r&&r.data){q.value=r.data;m.textContent="QR leído desde la imagen."}else m.textContent="No se encontró un QR legible."};i.src=URL.createObjectURL(f)};
+</script>
+{% endblock %}

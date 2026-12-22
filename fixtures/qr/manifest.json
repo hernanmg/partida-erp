@@ -1,0 +1,42 @@
+[
+  {
+    "file": "a_500.png",
+    "valid": true
+  },
+  {
+    "file": "b_dni_420.jpg",
+    "valid": true
+  },
+  {
+    "file": "c_260.png",
+    "valid": true
+  },
+  {
+    "file": "nota_credito_usd_rotada.jpg",
+    "valid": true
+  },
+  {
+    "file": "pagina_qr_pequeno.png",
+    "valid": true
+  },
+  {
+    "file": "foto_contraste_bajo.jpg",
+    "valid": true
+  },
+  {
+    "file": "invertido.png",
+    "valid": true
+  },
+  {
+    "file": "ilegible.png",
+    "valid": false
+  },
+  {
+    "file": "no_fiscal.png",
+    "valid": false
+  },
+  {
+    "file": "sin_qr.png",
+    "valid": false
+  }
+]

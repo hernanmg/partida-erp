@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "administration_document": 5,
+    "administration_operation": 12,
+    "administration_movement": 7,
+    "accounting_journalentry": 12,
+    "accounting_journalline": 32,
+    "closing_period": 1,
+    "closing_match": 3,
+    "closing_event": 16,
+    "unbalanced": 0,
+    "bank_balances": [
+      [
+        1,
+        "1029350.00"
+      ],
+      [
+        2,
+        "70000.00"
+      ],
+      [
+        3,
+        "1000.00"
+      ]
+    ]
+  },
+  "backup": "20261106T152935-b38c9b.dpapi",
+  "november": [
+    {
+      "id": 1,
+      "state": "closed",
+      "snapshot": {
+        "debit": "39900.00",
+        "credit": "19845.00",
+        "payable": "20055.00",
+        "free_carry": "0.00",
+        "technical_due": "20055.00",
+        "direct_credits": "0.00",
+        "technical_carry": "0.00"
+      },
+      "closed_at": "2026-11-06 14:57:41.909872+00:00"
+    }
+  ]
+}

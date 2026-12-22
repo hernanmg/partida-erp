@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block heading %}Estructura de Myanmar SAS{% endblock %}
+
+{% block content %}
+<div class="panel">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h2>Unidades</h2>
+        <a class="primary" href="{% url 'business_unit_create' %}">
+            Nueva unidad
+        </a>
+    </div>
+
+    {% for u in units %}
+        <p>
+            <strong>{{ u.name }}</strong>
+            {% if u.description %} — {{ u.description }}{% endif %}
+        </p>
+    {% empty %}
+        <p>No hay unidades de negocio.</p>
+    {% endfor %}
+
+    <hr>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h2>Centros de costos</h2>
+        <a class="primary" href="{% url 'cost_center_create' %}">
+            Nuevo centro de costos
+        </a>
+    </div>
+
+    {% for c in cost_centers %}
+        <p>
+            <strong>{{ c.code }}</strong> — {{ c.name }}
+            <span style="color:#6b7280;">· {{ c.business_unit.name }}</span>
+        </p>
+    {% empty %}
+        <p>No hay centros de costos.</p>
+    {% endfor %}
+
+    <hr>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h2>Proyectos</h2>
+        <a class="primary" href="{% url 'project_create' %}">
+            Nuevo proyecto
+        </a>
+    </div>
+
+    {% for p in projects %}
+        <p>
+            <strong>{{ p.code }}</strong> — {{ p.name }}
+            <span style="color:#6b7280;">
+                · {{ p.business_unit.name }}
+                {% if p.customer %}
+                    · {{ p.customer.business_name }}
+                {% elif p.client_name %}
+                    · {{ p.client_name }}
+                {% endif %}
+            </span>
+        </p>
+    {% empty %}
+        <p>No hay proyectos todavía.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

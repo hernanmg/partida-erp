@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block heading %}Movimientos de tesorería{% endblock %}
+{% block actions %}<a class="primary" href="{% url 'treasury_movement_create' %}">Nuevo movimiento</a>{% endblock %}
+{% block content %}<div class="panel table-wrap"><table><thead><tr><th>Fecha</th><th>Cuenta</th><th>Tipo</th><th>Concepto</th><th>Importe</th></tr></thead>
+<tbody>{% for m in movements %}<tr><td>{{ m.date|date:"d/m/Y" }}</td><td>{{ m.financial_account }}</td><td>{{ m.get_movement_type_display }}</td><td>{{ m.concept }}</td><td>$ {{ m.amount|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="5">No hay movimientos.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block heading %}Plan de cuentas{% endblock %}
+{% block actions %}<a class="primary" href="{% url 'account_create' %}">Nueva cuenta</a>{% endblock %}
+{% block content %}<div class="panel table-wrap"><table>
+<thead><tr><th>Código</th><th>Cuenta</th><th>Tipo</th><th>Imputable</th><th>Estado</th></tr></thead>
+<tbody>{% for a in accounts %}<tr><td>{{ a.code }}</td><td>{{ a.name }}</td><td>{{ a.get_account_type_display }}</td><td>{{ a.imputable|yesno:"Sí,No" }}</td><td>{{ a.active|yesno:"Activa,Inactiva" }}</td></tr>{% empty %}<tr><td colspan="5">Todavía no hay cuentas.</td></tr>{% endfor %}</tbody>
+</table></div>{% endblock %}

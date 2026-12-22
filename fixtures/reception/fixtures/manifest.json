@@ -1,0 +1,186 @@
+[
+  {
+    "file": "digital_a_multialicuota.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "A",
+      "point_of_sale": "3",
+      "number": "77",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "50",
+      "vat": "162.75",
+      "taxes": "10",
+      "total": "1122.75"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjEsIm5yb0NtcCI6NzcsImltcG9ydGUiOjExMjIuNzUsIm1vbmVkYSI6IlBFUyIsImN0eiI6MS4wLCJ0aXBvRG9jUmVjIjo4MCwibnJvRG9jUmVjIjozMDAwMDAwMDAxNSwidGlwb0NvZEF1dCI6IkUiLCJjb2RBdXQiOjEyMzQ1Njc4OTAxMjM0fQ=="
+  },
+  {
+    "file": "digital_b_descuento.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "B",
+      "point_of_sale": "3",
+      "number": "78",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "100",
+      "vat": "189",
+      "taxes": "0",
+      "total": "1089"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjYsIm5yb0NtcCI6NzgsImltcG9ydGUiOjEwODkuMCwibW9uZWRhIjoiUEVTIiwiY3R6IjoxLjAsInRpcG9Eb2NSZWMiOjgwLCJucm9Eb2NSZWMiOjMwMDAwMDAwMDE1LCJ0aXBvQ29kQXV0IjoiRSIsImNvZEF1dCI6MTIzNDU2Nzg5MDEyMzR9"
+  },
+  {
+    "file": "digital_c.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "C",
+      "point_of_sale": "3",
+      "number": "79",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "0",
+      "vat": "0",
+      "taxes": "0",
+      "total": "1000"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjExLCJucm9DbXAiOjc5LCJpbXBvcnRlIjoxMDAwLjAsIm1vbmVkYSI6IlBFUyIsImN0eiI6MS4wLCJ0aXBvRG9jUmVjIjo4MCwibnJvRG9jUmVjIjozMDAwMDAwMDAxNSwidGlwb0NvZEF1dCI6IkUiLCJjb2RBdXQiOjEyMzQ1Njc4OTAxMjM0fQ=="
+  },
+  {
+    "file": "digital_usd.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "A",
+      "point_of_sale": "3",
+      "number": "80",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "USD",
+      "exchange_rate": "1234.5",
+      "net": "100",
+      "discount": "0",
+      "vat": "21",
+      "taxes": "0",
+      "total": "121"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjEsIm5yb0NtcCI6ODAsImltcG9ydGUiOjEyMS4wLCJtb25lZGEiOiJET0wiLCJjdHoiOjEyMzQuNSwidGlwb0RvY1JlYyI6ODAsIm5yb0RvY1JlYyI6MzAwMDAwMDAwMTUsInRpcG9Db2RBdXQiOiJFIiwiY29kQXV0IjoxMjM0NTY3ODkwMTIzNH0="
+  },
+  {
+    "file": "escaneada_a.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "A",
+      "point_of_sale": "3",
+      "number": "77",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "50",
+      "vat": "162.75",
+      "taxes": "10",
+      "total": "1122.75"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjEsIm5yb0NtcCI6NzcsImltcG9ydGUiOjExMjIuNzUsIm1vbmVkYSI6IlBFUyIsImN0eiI6MS4wLCJ0aXBvRG9jUmVjIjo4MCwibnJvRG9jUmVjIjozMDAwMDAwMDAxNSwidGlwb0NvZEF1dCI6IkUiLCJjb2RBdXQiOjEyMzQ1Njc4OTAxMjM0fQ==",
+    "scan": true
+  },
+  {
+    "file": "escaneada_girada.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "A",
+      "point_of_sale": "3",
+      "number": "77",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "50",
+      "vat": "162.75",
+      "taxes": "10",
+      "total": "1122.75"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjEsIm5yb0NtcCI6NzcsImltcG9ydGUiOjExMjIuNzUsIm1vbmVkYSI6IlBFUyIsImN0eiI6MS4wLCJ0aXBvRG9jUmVjIjo4MCwibnJvRG9jUmVjIjozMDAwMDAwMDAxNSwidGlwb0NvZEF1dCI6IkUiLCJjb2RBdXQiOjEyMzQ1Njc4OTAxMjM0fQ==",
+    "scan": true
+  },
+  {
+    "file": "protegida_abrir.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "A",
+      "point_of_sale": "3",
+      "number": "77",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "50",
+      "vat": "162.75",
+      "taxes": "10",
+      "total": "1122.75"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjEsIm5yb0NtcCI6NzcsImltcG9ydGUiOjExMjIuNzUsIm1vbmVkYSI6IlBFUyIsImN0eiI6MS4wLCJ0aXBvRG9jUmVjIjo4MCwibnJvRG9jUmVjIjozMDAwMDAwMDAxNSwidGlwb0NvZEF1dCI6IkUiLCJjb2RBdXQiOjEyMzQ1Njc4OTAxMjM0fQ==",
+    "password": "Prueba-local-2026"
+  },
+  {
+    "file": "restricciones_sin_clave.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "A",
+      "point_of_sale": "3",
+      "number": "77",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "50",
+      "vat": "162.75",
+      "taxes": "10",
+      "total": "1122.75"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjEsIm5yb0NtcCI6NzcsImltcG9ydGUiOjExMjIuNzUsIm1vbmVkYSI6IlBFUyIsImN0eiI6MS4wLCJ0aXBvRG9jUmVjIjo4MCwibnJvRG9jUmVjIjozMDAwMDAwMDAxNSwidGlwb0NvZEF1dCI6IkUiLCJjb2RBdXQiOjEyMzQ1Njc4OTAxMjM0fQ==",
+    "password": ""
+  },
+  {
+    "file": "copias_repetidas.pdf",
+    "expected": {
+      "document_type": "invoice",
+      "letter": "A",
+      "point_of_sale": "3",
+      "number": "77",
+      "date": "2026-11-04",
+      "issuer_cuit": "30000000031",
+      "receiver_cuit": "30000000015",
+      "currency": "ARS",
+      "exchange_rate": "1",
+      "net": "1000",
+      "discount": "50",
+      "vat": "162.75",
+      "taxes": "10",
+      "total": "1122.75"
+    },
+    "qr": "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0xMS0wNCIsImN1aXQiOjMwMDAwMDAwMDMxLCJwdG9WdGEiOjMsInRpcG9DbXAiOjEsIm5yb0NtcCI6NzcsImltcG9ydGUiOjExMjIuNzUsIm1vbmVkYSI6IlBFUyIsImN0eiI6MS4wLCJ0aXBvRG9jUmVjIjo4MCwibnJvRG9jUmVjIjozMDAwMDAwMDAxNSwidGlwb0NvZEF1dCI6IkUiLCJjb2RBdXQiOjEyMzQ1Njc4OTAxMjM0fQ=="
+  }
+]

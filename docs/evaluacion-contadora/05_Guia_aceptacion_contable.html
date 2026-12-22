@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-AR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guía de aceptación contable · IA ERP 1.3</title><style>body{margin:0;background:#f2f7f6;color:#243c43;font:16px/1.6 'Segoe UI',sans-serif}main{max-width:900px;margin:30px auto;padding:32px;background:white;border-radius:14px}h1,h2,h3{color:#185b57;line-height:1.25}h2{margin-top:2rem}a{color:#14625c}li{margin:.5rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;border:1px solid #d7e4e2;padding:9px;vertical-align:top}th{background:#eaf3f1}.notice{background:#fff6df;border-left:4px solid #bb8b22;padding:12px 16px}.table{overflow-x:auto}@media(max-width:600px){main{margin:0;padding:20px;border-radius:0}}@media print{body{background:white}main{margin:0;padding:0}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style></head>
+<body><main>
+<p>Myanmar SAS · IA ERP Administrativo 1.3</p>
+<h1>Guía de aceptación contable</h1>
+<p class="notice">Use solo datos ficticios. Enero de 2027 está preparado y abierto. La prueba de carga manual usa febrero para conservar los importes del cierre de enero.</p>
+
+<h2>1. Abrir y comprobar el perfil</h2>
+<p>Haga doble clic en <a href="Abrir%20evaluacion%20IA%20ERP.cmd">Abrir evaluacion IA ERP</a> en esta carpeta. Elija <strong>Contadora — Acceso integral</strong> si el control solicita un perfil. Una vez iniciada la sesión, abra el <a href="http://127.0.0.1:18016/contadora/">Espacio de la contadora</a>. En <strong>Proveedores</strong> debe aparecer <strong>+ Nuevo proveedor</strong>.</p>
+
+<h2>2. Cerrar el IVA de enero de 2027</h2>
+<ol>
+<li>Abra <strong>01/2027 → Revisar mes</strong>. Compruebe una factura y una nota de crédito en Compras y otras dos en Ventas. Las notas deben restar en el libro. En cada comprobante, abra <strong>Ver asiento</strong> y compare Debe y Haber. Revise la apertura del 21&nbsp;% y el crédito computable. La percepción de $500 ya está incluida en la compra.</li>
+<li>En <strong>Comparar con ARCA</strong> importe <a href="02_Enero_2027_para_evaluar/ARCA_Compras_FICTICIO.csv">Compras</a> y <a href="02_Enero_2027_para_evaluar/ARCA_Ventas_FICTICIO.csv">Ventas</a> por separado, con separador decimal <strong>Coma</strong>. Antes de importar figuran comprobantes sin comparar. Después de ambas cargas, verifique <strong>Sin diferencias entre los registros cargados</strong>. Los archivos reproducen la plantilla de comparación.</li>
+<li>Verifique los valores de la tabla. Puede <strong>Enviar a revisión</strong> y <strong>Aprobar mes</strong>. Antes de cerrar bancos, pruebe <strong>Cerrar período</strong> y compruebe que el mes sigue aprobado y que se informa la conciliación pendiente.</li>
+</ol>
+<div class="table"><table><thead><tr><th>Control</th><th>Esperado en ARS</th></tr></thead><tbody>
+<tr><td>Compras después de la nota de crédito</td><td>Neto $90.000,00 · Crédito $18.900,00 · Total con percepción $109.400,00</td></tr>
+<tr><td>Ventas después de la nota de crédito</td><td>Neto $180.000,00 · Débito $37.800,00 · Total $217.800,00</td></tr>
+<tr><td>Posición preliminar</td><td>Saldo técnico $18.900,00 · Percepción $500,00 · A ingresar <strong>$18.400,00</strong></td></tr>
+<tr><td>Saldos anteriores y a favor del ejercicio</td><td>Técnico y libre disponibilidad $0,00</td></tr>
+</tbody></table></div>
+
+<h2>3. Conciliar pesos y dólares</h2>
+<p>En <strong>Importar extracto</strong> elija <strong>Formato estándar ficticio</strong> y el intervalo <strong>01/01/2027 a 31/01/2027</strong> para ambas cuentas. Use estos dos archivos. El extracto ARS con diferencia reemplaza al extracto ARS de la guía anterior para este ejercicio. El sistema rechaza intervalos superpuestos.</p>
+<div class="table"><table><thead><tr><th>Cuenta y archivo</th><th>Saldo inicial</th><th>Saldo final del archivo</th></tr></thead><tbody>
+<tr><td>Banco de demostración ARS · <a href="Extracto_ARS_FICTICIO_CON_DIFERENCIA.csv">Extracto con diferencia</a></td><td>1078800</td><td>1127900</td></tr>
+<tr><td>Banco de demostración USD · <a href="02_Enero_2027_para_evaluar/Extracto_USD_FICTICIO.csv">Extracto sin actividad</a></td><td>1000</td><td>1000</td></tr>
+</tbody></table></div>
+<ol>
+<li>Importe el archivo ARS. Pulse <strong>Conciliar coincidencias exactas</strong>. Deben conciliarse dos partidas, por −$50.300 y +$99.750. Al repetir, deben aparecer 0 coincidencias nuevas.</li>
+<li>Compruebe que <strong>EVAL-202701-COMISION</strong> queda pendiente por $350. El extracto cierra en $1.127.900 y Tesorería muestra $1.128.250. La diferencia es −$350. Intente <strong>Verificar y cerrar</strong>. Debe bloquearse. Descargue el informe de conciliación antes de resolver el pendiente si quiere adjuntarlo al acta.</li>
+<li>En las dos filas conciliadas abra <strong>Ver asiento</strong>. El pago vincula el asiento n.º 23 con la compra, asiento n.º 19. El cobro vincula el asiento n.º 24 con la venta, asiento n.º 21. Abra las fichas desde <strong>Comprobantes y cuentas corrientes</strong> y confirme las notas, el pago de capital de $50.000, el cobro de capital de $100.000 y los saldos de $59.400 a pagar y $117.800 a cobrar. Las comisiones ya incluidas en el pago y el cobro explican sus importes bancarios.</li>
+<li>En USD marque <strong>Confirmo que la cuenta no tuvo movimientos en el intervalo</strong>. Importe y cierre. Debe quedar sin partidas, con saldo USD 1.000 y diferencia 0.</li>
+<li>Para completar enero, abra <strong>Proponer ajuste</strong> en la comisión pendiente. Elija <strong>5.2.01 · Comisiones</strong>, centro <strong>IA Uniformes - Administración (DEMO)</strong>, cotización 1 y motivo «Comisión ficticia respaldada por el extracto del ejercicio». Marque la revisión y guarde. Antes de aprobar, confirme que el asiento propuesto debita Comisiones y acredita Banco ARS por $350, sin IVA.</li>
+<li>Pulse <strong>Aprobar y contabilizar ajuste</strong>. Debe quedar un asiento por $350, tres filas conciliadas y diferencia 0. Compruebe responsable, fecha y asiento. Cierre ARS y descargue PDF y Excel de ambas cuentas.</li>
+<li>Vuelva a <strong>IVA mensual · 01/2027</strong>. Complete los pasos de revisión y aprobación si aún faltan. Cierre el período y descargue <strong>Libros Excel</strong> e <strong>Informe PDF</strong>. Compruebe que el IVA preliminar sigue en $18.400 y que el cierre registra el responsable.</li>
+</ol>
+
+<h2>4. Alta, corrección y pago de una factura ficticia</h2>
+<ol>
+<li>En <strong>Proveedores → + Nuevo proveedor</strong>, use CUIT <strong>30-00000837-7</strong>, razón social <strong>Proveedor ficticio Aceptación 1.3</strong>, nombre comercial <strong>Aceptación contable</strong> y condición <strong>Responsable Inscripto</strong>. Guarde, edite Observaciones y compruebe que el historial conserva el alta y la edición. Si el CUIT ya existe, seleccione el registro. También puede crear un proveedor desde la factura con <strong>Crear proveedor</strong> y verificar que se mantienen los datos ingresados.</li>
+<li>Abra <strong>Revisión de comprobantes → Carga manual</strong>. Elija compra, Factura A, punto de venta 1, número 13030, fecha 05/02/2027, vencimiento 28/02/2027, unidad IA Uniformes y centro <strong>IA Uniformes - Administración (DEMO)</strong>. Seleccione el proveedor del ejercicio y use como receptor <strong>30000001011</strong>. Use pesos, cotización 1, neto $100, descuento $0, IVA $21 y otros impuestos $0.</li>
+<li>Ingrese primero total $124 y pulse <strong>Guardar borrador</strong>. Vuelva desde la bandeja, compruebe el proveedor y corrija el total a <strong>$121</strong>. Deje como motivo «Total cotejado con el ejemplo ficticio». Marque la revisión y pulse <strong>Aprobar y contabilizar</strong>. En el comprobante confirme el historial de revisión y el asiento balanceado. El saldo inicial a pagar debe ser $121.</li>
+<li>Desde la factura pulse <strong>Registrar pago</strong>. Use fecha 10/02/2027, Banco de demostración ARS, importe $50, transferencia, referencia <strong>ACEPTACION-13030</strong>, comisión e interés $0 y cotización 1. Confirme que el saldo queda en <strong>$71</strong> y que puede abrir el asiento del pago.</li>
+</ol>
+
+<h2>5. Recepción y constancia</h2>
+<p>Desde <strong>Revisión de comprobantes → Cargar PDF o QR</strong>, use <strong>Verificar lectura · sin contabilizar</strong>. Pruebe el <a href="../qa_recepcion_integral/fixtures/digital_a_multialicuota.pdf">PDF digital</a>, el <a href="../qa_recepcion_integral/fixtures/escaneada_girada.pdf">PDF escaneado girado</a> y el <a href="../qa_recepcion_integral/fixtures/qr_girado.png">QR girado</a>. En el PDF digital y QR, coteje factura A 00003-00000077 y total $1.122,75. En el escaneado confirme el indicador de OCR y el IVA de $162,75. Un <a href="../qa_recepcion_integral/fixtures/qr_invalido.png">QR no fiscal</a> puede detectarse como imagen, pero debe rechazarse como dato fiscal. Compare las propuestas y los datos inferidos con el original. Use <a href="04_Guia_carga_facturas.html">la guía de recepción</a> para revisar una discrepancia.</p>
+<p>En el <a href="07_Acta_aceptacion_contable.html">acta de evaluación</a>, registre conformidad u observaciones de cada circuito, con período, referencia o asiento, resultado esperado y observado. Si aparece una diferencia imprevista, conserve el archivo y la pantalla para revisarla antes de aprobar. Consulte el <a href="06_Informe_ejecutivo_aceptacion.html">informe ejecutivo y plan de producción</a>.</p>
+</main></body>
+</html>

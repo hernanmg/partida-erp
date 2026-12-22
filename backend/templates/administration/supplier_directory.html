@@ -1,0 +1,18 @@
+{% extends 'administration/base.html' %}{% block content %}
+<div class="toolbar">
+<form method="get" class="actions" role="search"><label for="supplier-query">Buscar por nombre o CUIT</label>
+<input type="search" id="supplier-query" name="q" value="{{ request.GET.q }}">
+<button type="submit" class="button secondary">Buscar</button></form>
+{% if can_create %}<a class="button primary" href="{% url 'supplier_create_v1' %}">+ Nuevo proveedor</a>{% endif %}
+</div>
+<p class="muted">Perfil activo: {{ mobile_role }}{% if not can_create and not can_edit %} · Solo lectura{% endif %}</p>
+<div class="panel table-panel"><div class="table-wrap"><table>
+<thead><tr><th>Razón social</th><th>Nombre comercial</th><th>CUIT</th><th>Correo</th><th>Estado</th><th>Acciones</th></tr></thead>
+<tbody>{% for supplier in suppliers %}
+<tr><td>{{ supplier.business_name }}</td><td>{{ supplier.trade_name|default:"—" }}</td><td>{{ supplier.cuit }}</td>
+<td>{{ supplier.email|default:"—" }}</td><td>{% if supplier.active %}Activo{% else %}Inactivo{% endif %}</td>
+<td><a href="{% url 'supplier_detail_v1' supplier.pk %}">Ver</a>
+{% if can_edit %}<a class="button secondary" href="{% url 'supplier_edit_v1' supplier.pk %}">Editar</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">No se encontraron proveedores.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

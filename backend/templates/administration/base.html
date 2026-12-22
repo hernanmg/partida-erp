@@ -1,0 +1,22 @@
+{% load static ux %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>{{ title|default:'Administración' }} · IA ERP 1.3</title><link rel="stylesheet" href="{% static 'administration.css' %}?v=1.3.1"><meta name="theme-color" content="#287b78"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IA ERP"><link rel="manifest" href="{% url 'pwa_manifest' %}"><link rel="apple-touch-icon" href="{% static 'pwa/apple-touch-icon.png' %}"><link rel="stylesheet" href="{% static 'mobile.css' %}?v=1.3.0"></head>
+<body data-user-id="{{ user.pk|default_if_none:'' }}" data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"><a class="skip-link" href="#main">Saltar al contenido</a>
+<aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <a class="brand" href="{% url 'home_v13' %}"><span class="brand-mark">ia<span>·</span></span><span>IA ERP<small>ADMINISTRATIVO <b>1.3</b></small></span></a>
+  <div class="company-chip"><span class="company-avatar">M</span><div><strong>Myanmar SAS</strong><small>Espacio de gestión</small></div></div>
+  <nav>{% for group in nav_groups %}<div class="nav-group"><p class="nav-label">{{ group.title }}</p>{% for item in group.items %}<a href="{{ item.url }}" class="nav-link{% if item.active %} active{% endif %}"{% if item.active %} aria-current="page"{% endif %}>{% icon item.icon %}<span>{{ item.label }}</span></a>{% endfor %}</div>{% endfor %}</nav>
+  <div class="sidebar-bottom"><span class="live-dot"></span> Validación Myanmar SAS<small>Acceso local · Pruebas contables</small></div>
+</aside>
+<button class="nav-overlay" type="button" aria-label="Cerrar navegación" tabindex="-1"></button>
+<div class="workspace">
+  <header class="topbar"><button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegación">{% icon 'list' %}</button><div class="breadcrumb">Myanmar SAS <span>/</span> Administración</div><div class="topbar-end"><span id="network-status" class="network-indicator" role="status">Conectando…</span><a class="mobile-profile-link" href="{% url 'profile_v13' %}">Mi acceso</a><span class="demo-badge">Validación Myanmar SAS</span><span class="user-avatar" title="{{ user.username }}">M</span></div></header>
+  <main id="main" tabindex="-1"><div class="page-heading"><div><p class="eyebrow">GESTIÓN EMPRESARIAL</p><h1>{{ title|default:'Acceso al sistema' }}</h1>{% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}</div><div class="page-heading-meta">{{ today|date:'d M Y' }}</div></div>
+    <div id="connection-warning" class="connection-warning" role="alert" hidden>No hay confirmación del servidor. No envíes ni des por completada una operación hasta recuperar la conexión y verificar su estado.</div><div id="app-update" class="notice notice-info" hidden><span>Hay una versión nueva. Terminá tu operación antes de actualizar.</span><button type="button" id="activate-update" class="button secondary">Actualizar</button></div>{% for message in messages %}<div class="notice {% if message.tags == 'success' %}notice-success{% endif %}" role="status">{{ message }}</div>{% endfor %}
+    {% if notice %}<div class="notice" role="note">{{ notice }}</div>{% endif %}
+    {% if explanation %}<p class="explanation">{{ explanation }}</p>{% endif %}
+    {% block content %}{% endblock %}
+    <footer><span>IA ERP Administrativo 1.3 <span class="footer-separator">·</span> Gestión con claridad.</span><div>{% if user.is_authenticated %}<span>{{ user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button" type="submit">Cerrar sesión</button></form>{% endif %}</div></footer>
+  </main>
+</div>
+<script src="{% static 'administration.js' %}?v=1.3.1" defer></script>
+{% if user.is_authenticated %}<nav class="mobile-bottom-nav" aria-label="Navegación móvil">{% for tab in mobile_tabs %}<a href="{{ tab.url }}">{% icon tab.icon %}<span>{{ tab.label }}</span></a>{% endfor %}<button class="mobile-more" type="button" aria-label="Ver todos los módulos">{% icon 'list' %}<span>Más</span></button></nav>{% endif %}{{ blocked_paths|json_script:'blocked-paths' }}<script src="{% static 'mobile-connection-20261208.js' %}?v=20261208" defer></script></body></html>

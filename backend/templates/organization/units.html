@@ -1,0 +1,12 @@
+{% extends 'administration/base.html' %}{% block content %}
+<section class="panel">
+<p>Empresa: <strong>{{ company.legal_name }}</strong> · CUIT {{ company.cuit }}.</p>
+<p>Las unidades inactivas conservan sus movimientos y siguen disponibles en los informes históricos. No pueden usarse en operaciones nuevas. No se eliminan unidades desde esta sección.</p>
+<div class="actions">{% if can_add %}<a class="button primary" href="{% url 'business_unit_create' %}">+ Nueva unidad de negocio</a>{% endif %}</div>
+<form method="get" class="filter-grid"><div class="field"><label for="unit-search">Buscar por nombre o código</label><input id="unit-search" name="q" value="{{ q }}"></div><div class="field"><label for="unit-state">Estado</label><select id="unit-state" name="estado"><option value="">Todas</option><option value="activa"{% if state == 'activa' %} selected{% endif %}>Activas</option><option value="inactiva"{% if state == 'inactiva' %} selected{% endif %}>Inactivas</option></select></div><button class="button secondary">Buscar</button></form>
+<div class="table-wrap"><table><thead><tr><th>Código</th><th>Unidad</th><th>Estado</th><th>Centros de costos</th><th>Acciones</th></tr></thead><tbody>
+{% for unit in units %}<tr><td>{{ unit.code }}</td><td><strong>{{ unit.name }}</strong><br>{{ unit.description }}</td><td>{% if unit.active %}Activa{% else %}Inactiva{% endif %}</td><td>{% for center in unit.cost_centers.all %}{{ center.code }} · {{ center.name }}{% if not center.active %} (inactivo){% endif %}<br>{% empty %}Sin centros de costos{% endfor %}</td><td>{% if can_edit %}<a class="button secondary" href="{% url 'business_unit_edit' unit.pk %}">Editar</a><form method="post" action="{% url 'business_unit_status' unit.pk %}">{% csrf_token %}<input type="hidden" name="estado" value="{% if unit.active %}inactiva{% else %}activa{% endif %}"><button class="button secondary">{% if unit.active %}Desactivar{% else %}Reactivar{% endif %}</button></form>{% else %}Solo consulta{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No se encontraron unidades.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+<details class="panel"><summary>Últimos cambios</summary>{% for event in events %}<p><strong>{{ event.ui_label }}</strong> · {{ event.created_at|date:'d/m/Y H:i' }} · {{ event.actor.username }}<br>{{ event.ui_text }}</p>{% empty %}<p>Todavía no hay cambios registrados desde esta sección.</p>{% endfor %}</details>
+{% endblock %}

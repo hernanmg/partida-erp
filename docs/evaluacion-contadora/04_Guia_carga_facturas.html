@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA ERP 1.3 · Carga de facturas</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", sans-serif; color: #20393e; background: #eff5f3; margin: 0; }
+main { max-width: 800px; margin: 30px auto; padding: 34px; background: #fff; border-radius: 16px; }
+h1, h2 { color: #195c53; line-height: 1.25; }
+li { margin: 8px 0; }
+aside { padding: 14px 18px; border-left: 4px solid #297d70; background: #edf6f2; }
+a { color: #1d6259; }
+@media print { body { background: white; } main { padding: 0; margin: 0; } }
+</style>
+<main>
+<p>IA ERP ADMINISTRATIVO 1.3 · DESARROLLO AISLADO</p>
+<h1>Cargar y revisar una factura</h1>
+<p>Abrí <strong>Abrir evaluacion IA ERP</strong> con doble clic. En el control elegí <strong>Contadora — Acceso integral</strong> y pulsá <strong>Abrir sistema</strong>. Entrá a <strong>Revisión de comprobantes</strong>.</p>
+<h2>1. Empezá por el archivo, el QR o la carga manual</h2>
+<ul>
+<li><strong>Recibir factura</strong> permite adjuntar un PDF o una foto, leer una imagen del QR o pegar su contenido. Si querés conservar el original, adjuntalo como comprobante.</li>
+<li><strong>Carga manual</strong> abre una factura editable sin lectura previa.</li>
+<li>En <strong>Revisar factura</strong>, compará las propuestas con el comprobante. Si la lectura quedó incompleta, completá los campos a mano. Si corregís una diferencia con el QR o hay datos contradictorios entre fuentes, explicá el motivo.</li>
+</ul>
+<h2>2. Seleccioná o creá el proveedor</h2>
+<p>Buscá por nombre o CUIT en la factura. Si falta, abrí <strong>Crear proveedor</strong> y completá el CUIT, la razón social, el nombre comercial, la condición fiscal, el domicilio y los datos de contacto. Pulsá <strong>Confirmar alta y seleccionar</strong>.</p>
+<p>Si el CUIT ya existe, elegí <strong>Vincular proveedor existente</strong>. Si el registro está inactivo, revisalo desde <strong>Compras y proveedores</strong>. Los datos de la factura se guardan mientras resolvés el proveedor.</p>
+<h2>3. Guardá un borrador o confirmá la factura</h2>
+<ol>
+<li>Revisá tipo, letra, número, fechas, CUIT, unidad, centro de costos, moneda e importes.</li>
+<li>Si completás el desglose fiscal, usá las bases después del descuento. Netos, exentos y no gravados deben sumar el neto después del descuento. El IVA y los tributos deben coincidir con sus totales.</li>
+<li>Si faltan datos, pulsá <strong>Guardar borrador</strong>. Podés volver desde la bandeja. La contabilización se ejecuta al confirmar una factura válida y revisada.</li>
+<li>Marcá la revisión y pulsá <strong>Aprobar y contabilizar</strong>. En el comprobante podés consultar el asiento, el original adjunto, los datos corregidos y el historial.</li>
+</ol>
+<aside>El desglose confirmado queda disponible al revisar el IVA mensual. La contadora debe confirmar por separado el crédito computable.</aside>
+<h2>Para la evaluación</h2>
+<p>Usá comprobantes ficticios en este entorno. La lectura de PDF, fotos y QR propone datos y requiere cotejo con el original. La compatibilidad con los archivos y la cámara usados en la operación real debe validarse antes de la puesta en marcha.</p>
+<p><a href="02_Impedimentos_datos_reales.html">Impedimentos para usar datos reales</a></p>
+</main>
+</html>

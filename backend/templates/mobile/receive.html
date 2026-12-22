@@ -1,0 +1,23 @@
+{% extends 'administration/base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'receipts.css' %}?v=1.3.0"><link rel="stylesheet" href="{% static 'receipt-review.css' %}?v=1.3.0">
+<div class="receipt-steps"><strong>1 · Recibir</strong><span>2 · Revisar</span><span>3 · Aprobar en el servidor</span></div>
+{% if can_approve %}<p><a class="button secondary" href="{% url 'document_create' %}?flow=purchase">Cargar factura manualmente</a></p>{% endif %}
+<p class="subtitle">La misma bandeja para el equipo, desde la computadora o el celular. Recibir un archivo no lo contabiliza.</p>
+<form id="receipt-upload" method="post" enctype="multipart/form-data" data-online-write>{% csrf_token %}{{ form.receipt_key }}{{ form.origin }}
+{% if form.errors %}<div class="form-error-summary" role="alert"><strong>Revisá el comprobante antes de enviarlo.</strong>{{ form.non_field_errors }}{% for field in form %}{{ field.errors }}{% endfor %}</div>{% endif %}
+<div class="receipt-columns"><section class="receipt-card"><span class="receipt-kicker">DOCUMENTO O FOTO</span><h2>Elegí cómo cargarlo</h2>
+<label for="camera-file" class="button primary capture-button">Fotografiar factura</label><input class="sr-only" id="camera-file" name="camera_file" type="file" accept="image/*" capture="environment">
+<div class="receipt-file"><label for="id_file">O elegir PDF / imagen del teléfono</label>{{ form.file }}<small>PDF, JPG, PNG, WebP o HEIC · hasta 10 MB · un comprobante por recepción.</small></div>
+<p id="file-selection" class="muted small" role="status">Sin archivo seleccionado.</p>
+<details class="receipt-password"><summary>PDF con contraseña de apertura</summary><label for="id_pdf_password">Contraseña legítima, solo para esta lectura</label>{{ form.pdf_password }}<small>No se guarda ni se comparte.</small></details>
+<div class="receipt-note"><strong>Texto, tablas, QR y OCR local</strong><p>Conservamos el original y proponemos los datos disponibles. Los importes desconocidos permanecen pendientes.</p></div>
+</section><section class="receipt-card" id="receipt-reader" data-endpoint="{% url 'inbox_decode_qr' %}"><span class="receipt-kicker">QR FISCAL</span><h2>Escanear o leer una foto</h2><p>Enfocá el QR con buena luz o cargá una imagen completa. También buscamos el QR dentro del PDF.</p>
+<div class="actions receipt-camera-actions"><button type="button" class="button secondary" id="scan">Abrir cámara</button><button type="button" class="button secondary" id="read" disabled>Leer QR</button><button type="button" class="text-button" id="stop-camera" disabled>Cerrar cámara</button></div>
+<video id="video" autoplay muted playsinline hidden aria-label="Vista previa de cámara"></video><p id="scan-status" class="receipt-status" role="status">La cámara se activa solo cuando la abrís.</p>
+<label for="qr-image" class="receipt-label">Imagen del QR</label><input type="file" id="qr-image" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,.heic,.heif">
+<div id="qr-fiscal-summary" class="notice notice-info" hidden aria-live="polite"></div><details class="receipt-qr-text"><summary>Pegar o revisar el contenido QR</summary><label for="id_qr">Contenido QR</label>{{ form.qr }}</details></section></div>
+<p id="receipt-progress" class="receipt-status" role="status" hidden>Leyendo el comprobante en el servidor… El OCR puede tardar hasta dos minutos. Esperá la confirmación de recepción.</p>
+<div class="form-footer"><p class="muted small">El usuario y el origen quedan registrados en la bandeja.</p><div class="actions"><a class="button secondary" href="{% url 'inbox_list_v1' %}">Volver a la bandeja</a><button class="button primary" type="submit" data-ready-label="Enviar a revisión">Enviar a revisión</button></div></div></form>
+<p class="muted small"><a href="{% url 'inbox_create' %}">Solo probar la lectura, sin conservar una recepción</a></p>
+<script src="{% static 'vendor/jsQR-1.4.0.js' %}" defer></script><script src="{% static 'receipt-reader.js' %}?v=1.3.6" defer></script>
+{% endblock %}

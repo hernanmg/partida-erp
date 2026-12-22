@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block heading %}Cajas y bancos{% endblock %}
+{% block actions %}<a class="primary" href="{% url 'financial_account_create' %}">Nueva cuenta</a>{% endblock %}
+{% block content %}<section class="cards">{% for r in rows %}<article class="card"><span>{{ r.account.get_account_type_display }}</span><strong>$ {{ r.balance|floatformat:2 }}</strong><small>{{ r.account.name }} · {{ r.account.currency }}</small></article>{% empty %}<div class="panel">No hay cuentas creadas.</div>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'administration/base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'receipt-review.css' %}?v=1.3.5">
+<div class="notice notice-info"><strong>Modo seguro de prueba de lectura</strong><span>Este resultado no crea facturas, asientos, movimientos ni saldos en cuentas corrientes.</span></div>
+<p class="receipt-intro">El original se conserva intacto en esta lectura temporal. Archivo y resultados se eliminan de la memoria en {{ minutes }} minuto(s), al descartar la prueba o al cerrar el entorno.</p>
+{% if source_url %}<p><a class="button secondary" href="{{ source_url }}" target="_blank" rel="noopener">Ver PDF original temporal ↗</a></p>{% endif %}
+{% include 'administration/receipt_identity.html' with reading_only=True %}
+{% include 'administration/receipt_report_v2.html' %}
+<section class="receipt-card"><h2>Contrastar con registros de demostración</h2><p>Estas selecciones solo verifican identidades; no actualizan datos maestros ni contabilizan.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="receipt_action" value="identity">{{ identity_form.non_field_errors }}<div class="form-grid">{% for field in identity_form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}</div><button class="button secondary" type="submit">Verificar lectura</button></form></section>
+<div class="form-footer"><p class="muted small">La contabilización se realiza por un circuito separado y exige coincidencia fiscal.</p><div class="actions"><a class="button secondary" href="{% url 'inbox_create' %}">Probar otro comprobante</a><form method="post">{% csrf_token %}<input type="hidden" name="receipt_action" value="discard"><button class="button primary" type="submit">Descartar prueba</button></form></div></div>
+{% endblock %}

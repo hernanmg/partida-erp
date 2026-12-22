@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block heading %}Detalle del asiento Nº {{ entry.number }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+
+    <p><strong>Fecha:</strong> {{ entry.date|date:"d/m/Y" }}</p>
+    <p><strong>Concepto:</strong> {{ entry.description }}</p>
+    <p><strong>Referencia:</strong> {{ entry.reference|default:"-" }}</p>
+    <p>
+        <strong>Estado:</strong>
+        {% if entry.posted %}
+            Contabilizado
+        {% else %}
+            Borrador
+        {% endif %}
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cuenta</th>
+                    <th>Detalle</th>
+                    <th>Debe</th>
+                    <th>Haber</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for line in entry.lines.all %}
+                <tr>
+                    <td>{{ line.account }}</td>
+                    <td>{{ line.detail|default:"-" }}</td>
+                    <td>$ {{ line.debit|floatformat:2 }}</td>
+                    <td>$ {{ line.credit|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Este asiento no tiene movimientos.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p><strong>Total Debe:</strong> $ {{ entry.debit_total|floatformat:2 }}</p>
+    <p><strong>Total Haber:</strong> $ {{ entry.credit_total|floatformat:2 }}</p>
+
+    <p>
+        <a href="{% url 'journal_list' %}">← Volver al Libro Diario</a>
+    </p>
+
+</div>
+{% endblock %}

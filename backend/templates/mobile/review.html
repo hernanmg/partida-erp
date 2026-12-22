@@ -1,0 +1,8 @@
+{% extends 'administration/base.html' %}{% load ux %}{% block content %}
+<div class="toolbar"><a class="back-link" href="{% url 'inbox_list_v1' %}">← Volver a la bandeja</a><span class="status warning">{{ envelope.state_label|default:'Pendiente de revisión' }}</span></div>
+<div class="notice notice-info">Tu perfil permite {% if form %}revisar y guardar propuestas{% else %}consultar esta recepción{% endif %}. La aprobación contable corresponde a un usuario autorizado.</div>
+{% if source_url %}<a class="button secondary" href="{{ source_url }}" target="_blank" rel="noopener">Ver original ↗</a>{% endif %}
+{% include 'administration/receipt_identity.html' with reading_only=True %}
+{% include 'administration/receipt_report_v2.html' %}
+{% if form %}<form method="post" class="entry" data-online-write>{% csrf_token %}<input type="hidden" name="receipt_action" value="save_proposal">{% for field in form.hidden_fields %}{{ field }}{% endfor %}{% if form.errors %}<div class="form-error-summary" role="alert">Revisá los datos señalados.{{ form.non_field_errors }}{% for field in form %}{{ field.errors }}{% endfor %}</div>{% endif %}{% form_sections form %}<div class="form-footer"><p>Guardar una propuesta no crea un asiento.</p><button type="submit" class="button primary">Guardar propuesta</button></div></form>{% endif %}
+{% endblock %}

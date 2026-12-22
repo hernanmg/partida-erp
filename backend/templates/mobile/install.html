@@ -1,0 +1,9 @@
+{% extends 'administration/base.html' %}{% block content %}
+<section class="panel install-panel"><span class="eyebrow">IPHONE · SAFARI</span><h2>IA ERP en tu pantalla de inicio</h2><p id="pwa-status" role="status">Comprobando compatibilidad…</p>
+{% if request.is_secure %}<div class="notice notice-success">Estás usando una conexión HTTPS. La prueba requiere tu acceso personal a la red privada y al ERP.</div>{% else %}<div class="notice">La preparación para iPhone está lista. El acceso HTTPS privado sigue pendiente de autorización; la dirección 127.0.0.1 solo funciona en esta laptop.</div>{% endif %}
+<h3>Agregar al inicio</h3><ol><li>Abrí la dirección HTTPS autorizada en Safari y entrá con tu acceso personal.</li><li>Tocá Compartir y elegí «Añadir a pantalla de inicio».</li><li>Activá «Abrir como app» si Safari ofrece esa opción y tocá Añadir.</li></ol>
+<p>Al abrir el icono puede ser necesario confirmar nuevamente tu acceso. La computadora y el iPhone consultan la misma información del servidor.</p>
+<h3>Fotografiar una factura o leer su QR</h3><p>Entrá en «Recibir». Usá «Fotografiar factura» para tomar una foto, o elegí un PDF o imagen desde Archivos o Fotos. Para el QR, tocá «Abrir cámara», permití el acceso en Safari y luego «Leer QR». También podés elegir una foto del QR. Si salís de la aplicación, la cámara se cierra; tocá «Abrir cámara» para retomarla.</p>
+<p>La carga entra a la bandeja de revisión. La aprobación requiere un perfil autorizado, revisión humana y confirmación del servidor. No se contabiliza sin conexión.</p>
+<h3>Si el menú Compartir no ofrece IA ERP</h3><p>Elegí el comprobante desde «Recibir». No dependemos de que iOS registre la PWA como destino de archivos compartidos.</p>
+<p class="muted small">La cámara, la instalación y el retorno desde segundo plano se confirmarán en un iPhone real durante la prueba autorizada.</p></section>{% endblock %}

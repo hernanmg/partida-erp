@@ -1,0 +1,43 @@
+{% extends 'administration/base.html' %}{% load ux static %}{% block content %}
+<div class="toolbar"><a class="back-link" href="{{ cancel_url }}">← Volver</a><span class="muted small">Los campos con <span class="required">*</span> son obligatorios.</span></div>
+{% if source_url %}<div class="notice notice-info"><strong>Revisión del archivo</strong><span>Contrastá los datos propuestos con el comprobante.</span><a class="button secondary" href="{{ source_url }}" target="_blank" rel="noopener">Ver archivo original ↗</a></div>{% endif %}
+{% if identity %}{% include 'administration/receipt_identity.html' %}{% endif %}
+{% if receipt_item and receipt_item.file and not receipt_item.document_id and receipt_item.created_by_id == user.pk and receipt_item.envelope %}
+<details class="panel"><summary>Retirar mi recepción pendiente</summary>
+<form method="post" action="{% url 'inbox_review_v1' receipt_item.pk %}">{% csrf_token %}
+<input type="hidden" name="receipt_action" value="verify_only">
+<label class="check-label"><input type="checkbox" name="retire_copy" value="1" required> Confirmo el retiro del adjunto de la bandeja y su paso a la prueba temporal.</label>
+<button class="button secondary" type="submit">Retirar y abrir prueba temporal</button>
+</form></details>
+{% endif %}
+
+{% if receipt_review %}{% include 'administration/receipt_report_v2.html' %}{% endif %}
+<form method="post" enctype="multipart/form-data" class="entry" {% if receipt_item %}action="{% url 'inbox_review_v1' receipt_item.pk %}"{% endif %} novalidate>{% csrf_token %}{% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+{% if form.errors or lines.errors %}<div class="form-error-summary" role="alert"><strong>Revisá los datos indicados antes de continuar.</strong><span>La operación no se guardó. Corregí los campos señalados y volvé a confirmar.</span>{{ form.non_field_errors }}{% for field in form %}{% if field.errors %}<a href="#{{ field.id_for_label }}">{{ field.label }}: {{ field.errors|striptags }}</a>{% endif %}{% endfor %}</div>{% endif %}
+
+{% if receipt_entry %}
+<p>Los datos de la lectura son propuestas. Editá cualquier campo y, si el PDF y el QR discrepan o corregís un dato del QR, explicá el motivo al final. El detalle fiscal debe cuadrar con los totales cuando lo completás. Si faltan datos, podés guardar el borrador y retomarlo desde la bandeja.</p>
+<div class="field"><label for="receipt-supplier-search">Buscar proveedor por nombre o CUIT</label><input id="receipt-supplier-search" type="search" autocomplete="off"></div>
+{% endif %}
+{% form_sections form %}
+{% if supplier_form %}
+<details class="form-section"{% if supplier_form.is_bound %} open{% endif %}>
+<summary><strong>Crear proveedor</strong></summary>
+<p>Ingresá los datos del proveedor y confirmá. Los campos de la factura se conservan como borrador.</p>
+{{ supplier_form.non_field_errors }}
+{% if existing_supplier %}
+<p>Ya existe {{ existing_supplier }}.{% if not existing_supplier.active %} Está inactivo. Revisalo en Proveedores.{% endif %}</p>
+{% endif %}
+<div class="form-grid">{% for field in supplier_form %}{% if field.name != 'active' %}
+<div class="field">{{ field.label_tag }}{{ field }}{% if not existing_supplier %}{{ field.errors }}{% endif %}</div>
+{% endif %}{% endfor %}</div>
+{% if existing_supplier.active %}<button class="button secondary" type="submit" name="receipt_action" value="link_supplier">Vincular proveedor existente</button>
+{% elif not existing_supplier %}<button class="button secondary" type="submit" name="receipt_action" value="create_supplier">Confirmar alta y seleccionar</button>{% endif %}
+</details>
+{% endif %}
+{% if existing_supplier_url %}<p><a href="{{ existing_supplier_url }}">Abrir el proveedor registrado con ese CUIT</a></p>{% endif %}
+{% if receipt_entry %}<script src="{% static 'receipt-supplier-search.js' %}" defer></script>{% endif %}
+
+{% if lines %}<fieldset class="form-section"><legend>Líneas del asiento</legend><p class="muted small">Completá las cuentas necesarias. El total del Debe debe coincidir con el Haber.</p>{{ lines.management_form }}{{ lines.non_form_errors }}<div class="journal-lines">{% for line in lines %}<div class="journal-line"><span class="line-number">{{ forloop.counter }}</span>{% for field in line %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}{{ line.non_field_errors }}</div>{% endfor %}</div></fieldset>{% endif %}
+<div class="form-footer"><p class="muted small">Revisá los datos antes de confirmar.</p><div class="actions"><a class="button secondary" href="{{ cancel_url }}">Cancelar</a>{% if receipt_entry and not accounting_blocked %}<button class="button secondary" type="submit" name="receipt_action" value="save_draft">Guardar borrador</button>{% endif %}<button class="button primary" type="submit"{% if receipt_entry %} name="receipt_action" value="confirm"{% endif %}{% if accounting_blocked %} disabled aria-disabled="true"{% endif %}>{% if scanner %}Leer y pasar a revisión{% elif current_route == 'document_create' or current_route == 'inbox_review_v1' %}Aprobar y contabilizar{% elif current_route == 'settlement_create' %}Confirmar operación{% else %}Guardar y confirmar{% endif %}</button></div></div></form>
+{% endblock %}
